@@ -1,15 +1,16 @@
-import { useState, useEffect } from "react";
-import { View, Text, ActivityIndicator, FlatList, Image } from "react-native";
+import { useEffect, useState } from "react";
+import { FlatList, Image, Text, View } from "react-native";
 
-import { images } from "@/constants/images";
 import { icons } from "@/constants/icons";
+import { images } from "@/constants/images";
 
-import useFetch from "@/services/usefetch";
 import { fetchMovies } from "@/services/api";
 import { updateSearchCount } from "@/services/appwrite";
+import useFetch from "@/services/usefetch";
 
-import SearchBar from "@/components/SearchBar";
 import MovieCard from "@/components/MovieCard";
+import SearchBar from "@/components/SearchBar";
+import Skeleton from "@/components/ui/Skeleton";
 
 const Search = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -79,11 +80,15 @@ const Search = () => {
             </View>
 
             {loading && (
-              <ActivityIndicator
-                size="large"
-                color="#0000ff"
-                className="my-3"
-              />
+              <View className="flex-row flex-wrap gap-4 justify-start mt-4">
+                {Array.from({ length: 9 }).map((_, i) => (
+                  <View key={i} className="w-[30%] space-y-2 mb-4">
+                    <Skeleton width="100%" height={208} />
+                    <Skeleton width={100} height={20} />
+                    <Skeleton width={60} height={20} />
+                  </View>
+                ))}
+              </View>
             )}
 
             {error && (
